@@ -1,0 +1,123 @@
+﻿<!DOCTYPE html>
+<html lang="rw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Health System</title>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<style>
+/* Reset & base */
+*{margin:0; padding:0; box-sizing:border-box;}
+body{
+  font-family:'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+  padding:20px;
+  color:#333;
+}
+
+/* Centered card */
+.card{
+  background:white;
+  border-radius:20px;
+  padding:30px;
+  width:100%;
+  max-width:400px;
+  box-shadow:0 12px 30px rgba(0,0,0,0.2);
+  text-align:center;
+  transition:0.3s;
+}
+.card:hover{box-shadow:0 20px 40px rgba(0,0,0,0.25);}
+
+/* Titles */
+h1,h2{color:#1976d2; margin-bottom:20px;}
+
+/* Inputs & button */
+input{
+  width:100%;
+  padding:12px 15px;
+  margin:8px 0;
+  border-radius:10px;
+  border:1px solid #ccc;
+  font-size:14px;
+}
+button{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  background:#1976d2;
+  color:white;
+  font-weight:bold;
+  font-size:16px;
+  cursor:pointer;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:8px;
+  margin-top:10px;
+}
+button:hover{background:#1565c0;}
+p{margin-top:10px; font-size:14px; color:red;}
+
+/* Icons */
+.material-icons{vertical-align:middle;}
+</style>
+</head>
+<body>
+
+<div class="card" id="auth">
+<h1><span class="material-icons" style="font-size:48px;">medical_services</span></h1>
+<h2>Smart Health System</h2>
+<input type="text" placeholder="Amazina" id="authName">
+<input type="email" placeholder="Email" id="authEmail">
+<input type="password" placeholder="Password" id="authPassword">
+<button onclick="register()"><span class="material-icons">person_add</span> Register</button>
+<button onclick="login()"><span class="material-icons">login</span> Login</button>
+<p id="authMsg"></p>
+</div>
+
+<div class="card hidden" id="dashboardCard">
+<h2><span class="material-icons">dashboard</span> Dashboard</h2>
+<p>Murakaza neza!</p>
+<button onclick="logout()"><span class="material-icons">logout</span> Logout</button>
+</div>
+
+<script>
+let fakeDB=[]; 
+let currentUser=null;
+
+function register(){
+  const name=document.getElementById('authName').value.trim();
+  const email=document.getElementById('authEmail').value.trim();
+  const password=document.getElementById('authPassword').value.trim();
+  if(!name||!email||!password){document.getElementById('authMsg').innerText="Andika byose!"; return;}
+  if(fakeDB.find(u=>u.email===email)){document.getElementById('authMsg').innerText="User exists!"; return;}
+  fakeDB.push({name,email,password});
+  document.getElementById('authMsg').innerText="User registered! Login now.";
+}
+
+function login(){
+  const email=document.getElementById('authEmail').value.trim();
+  const password=document.getElementById('authPassword').value.trim();
+  const user=fakeDB.find(u=>u.email===email&&u.password===password);
+  if(user){
+    currentUser=user;
+    document.getElementById('auth').classList.add('hidden');
+    document.getElementById('dashboardCard').classList.remove('hidden');
+    document.getElementById('dashboardCard').querySelector('p').innerText=`Murakaza neza, ${currentUser.name}!`;
+  } else document.getElementById('authMsg').innerText="Email/password ntabwo ari byo";
+}
+
+function logout(){
+  currentUser=null;
+  document.getElementById('auth').classList.remove('hidden');
+  document.getElementById('dashboardCard').classList.add('hidden');
+}
+</script>
+
+</body>
+</html>
